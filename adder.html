@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>加法计算器</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .calculator {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            width: 380px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 18px;
+            transition: border-color 0.3s, box-shadow 0.3s;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+        }
+
+        .operator {
+            text-align: center;
+            font-size: 36px;
+            color: #667eea;
+            margin: 10px 0;
+            font-weight: bold;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .result {
+            margin-top: 25px;
+            padding: 20px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .result-label {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 8px;
+        }
+
+        .result-value {
+            font-size: 32px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .error {
+            color: #e74c3c;
+            font-size: 14px;
+            margin-top: 10px;
+            text-align: center;
+            min-height: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="calculator">
+        <h1>加法计算器</h1>
+        
+        <div class="input-group">
+            <label for="num1">第一个数</label>
+            <input type="number" id="num1" placeholder="请输入第一个数" autofocus>
+        </div>
+
+        <div class="operator">+</div>
+
+        <div class="input-group">
+            <label for="num2">第二个数</label>
+            <input type="number" id="num2" placeholder="请输入第二个数">
+        </div>
+
+        <button onclick="calculate()">计算</button>
+
+        <div class="result">
+            <div class="result-label">计算结果</div>
+            <div class="result-value" id="result">-</div>
+        </div>
+
+        <div class="error" id="error"></div>
+    </div>
+
+    <script>
+        const num1Input = document.getElementById('num1');
+        const num2Input = document.getElementById('num2');
+        const resultDisplay = document.getElementById('result');
+        const errorDisplay = document.getElementById('error');
+
+        function calculate() {
+            const num1 = num1Input.value.trim();
+            const num2 = num2Input.value.trim();
+
+            errorDisplay.textContent = '';
+
+            if (num1 === '' || num2 === '') {
+                errorDisplay.textContent = '请输入两个数';
+                return;
+            }
+
+            const a = parseFloat(num1);
+            const b = parseFloat(num2);
+
+            if (isNaN(a) || isNaN(b)) {
+                errorDisplay.textContent = '请输入有效的数字';
+                return;
+            }
+
+            const sum = a + b;
+            resultDisplay.textContent = Number.isInteger(sum) ? sum : sum.toFixed(6);
+        }
+
+        num1Input.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') num2Input.focus();
+        });
+
+        num2Input.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') calculate();
+        });
+    </script>
+</body>
+</html>
